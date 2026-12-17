@@ -24,18 +24,29 @@ jobs:
       - name: Download tools
         run: |
           get() { curl -fsSL --retry 5 -o "$2" "$1"; echo "$3  $2" | shasum -a 256 -c -; }
-          mkdir -p Frameworks build/dl kit-out/GPSChanger/tools
+          mkdir -p Frameworks build/dl kit-out/GPSChanger/{Windows,Mac}/tools
           cd build/dl
           get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-xcframework-$IDEVICE.zip" lib.zip c9eccdd1942de756d746a2569d93302774ab0eff1cff314ec8118f768b3d8dc7
           get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-tools-windows-$IDEVICE.zip" tools.zip 1c15e627652db1bc7c68f3d32675be07238b75282b510cd5828e9f4bec692a2f
+          get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-tools-macos-arm-$IDEVICE.zip" arm.zip fc4c2a74a3d2899bc33a7c2ed42d367e843b9dd6854bb3b1b257274b1ce712fa
+          get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-tools-macos-intel-$IDEVICE.zip" intel.zip ba27ffd646a06ac411e185607343a8e8da437d1fa52a24a2d7c6411d4d8d1447
+          get "https://github.com/claration/Impactor/releases/download/$PLUMESIGN/plumesign-macos-universal" plumesign 24bdc78f334f7db324d0d3ae35b1fc67d69f3f8f4a354d10b9967bc3fc261a08
           get "https://github.com/claration/Impactor/releases/download/$PLUMESIGN/plumesign-windows-x86_64.exe" plumesign.exe 94664749fbbceb9a16bf89583f473dafb9b35c8d058a9d8665dc963b3453c6fc
           get "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN/xcodegen.zip" xcodegen.zip 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
-          unzip -q lib.zip -d lib && unzip -q tools.zip -d tools && unzip -q xcodegen.zip
+          unzip -q lib.zip -d lib && unzip -q tools.zip -d tools && unzip -q arm.zip -d arm && unzip -q intel.zip -d intel && unzip -q xcodegen.zip
           mv lib/swift/IDevice.xcframework ../../Frameworks/
-          cp plumesign.exe tools/idevice-tools.exe tools/idevice_id.exe ../../kit-out/GPSChanger/tools/
+          cp plumesign.exe tools/idevice-tools.exe tools/idevice_id.exe ../../kit-out/GPSChanger/Windows/tools/
+          cp plumesign ../../kit-out/GPSChanger/Mac/tools/
+          # One file for both Apple Silicon and Intel Macs.
+          for tool in idevice-tools idevice_id; do
+            lipo -create "arm/$tool" "intel/$tool" -output "../../kit-out/GPSChanger/Mac/tools/$tool"
+          done
 
       - name: Test routes, coordinates and pace
         run: swiftc App/Core/*.swift Tests/main.swift -o build/core-tests && build/core-tests
+
+      - name: Test the Mac kit with a pretend iPhone
+        run: bash Tests/mac-kit.sh
 
       - name: Build unsigned app
         run: |
@@ -55,7 +66,24 @@ jobs:
           zip -qry GPSChanger.ipa Payload
           cp -R Kit/. kit-out/GPSChanger/
           cp GPSChanger.ipa THIRD_PARTY_NOTICES.md kit-out/GPSChanger/
+          # Git on Windows does not record that these files can be run.
+          chmod +x kit-out/GPSChanger/Mac/*.command kit-out/GPSChanger/Mac/tools/*
           (cd kit-out && zip -qr ../GPSChanger-Kit.zip GPSChanger)
+
+      # Opens the finished zip like a tester would. No iPhone is connected here, so step 1 must say so.
+      - name: Try the Mac part of the zip
+        run: |
+          unzip -q GPSChanger-Kit.zip -d build/try
+          cd build/try/GPSChanger/Mac
+          xattr -w com.apple.quarantine "0081;00000000;Safari;" tools/idevice_id tools/idevice-tools tools/plumesign
+          ./1-Check-Mac-and-iPhone.command | tee ../step1.txt || true
+          grep -q "No iPhone found" ../step1.txt
+          if xattr -r . | grep com.apple.quarantine; then exit 1; fi
+          tools/idevice_id || echo "::warning::idevice_id could not reach the Mac's USB service"
+          lipo tools/idevice_id -verify_arch arm64 x86_64
+          lipo tools/idevice-tools -verify_arch arm64 x86_64
+          tools/idevice-tools --help > /dev/null
+          tools/plumesign --help > /dev/null
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:

@@ -2,7 +2,7 @@
 
 GPSChanger uses or ships these MIT-licensed projects. LocSim and Locus were studied as references for the connection steps.
 
-## idevice (library and Windows tools)
+## idevice (library, Windows and Mac tools)
 
 https://github.com/jkcoxson/idevice
 

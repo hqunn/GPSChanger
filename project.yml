@@ -36,7 +36,7 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIBackgroundModes: [location]
-        # Lets the PC copy the pairing file into the app over USB.
+        # Lets the computer copy the pairing file into the app over USB.
         UIFileSharingEnabled: true
         LSSupportsOpeningDocumentsInPlace: true
         NSLocalNetworkUsageDescription: Needed to reach this iPhone's own developer service.

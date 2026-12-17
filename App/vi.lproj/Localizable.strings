@@ -3,12 +3,12 @@
 "Connection to this iPhone" = "Kết nối với iPhone này";
 "Developer Mode" = "Chế độ nhà phát triển";
 "Developer image" = "Gói nhà phát triển";
-"Connect the iPhone to the PC and run 3-Pair-iPhone.bat, or import the file here." = "Cắm iPhone vào máy tính và chạy 3-Pair-iPhone.bat, hoặc nhập file tại đây.";
+"Connect the iPhone to the computer and run 3-Pair-iPhone, or import the file here." = "Cắm iPhone vào máy tính và chạy 3-Pair-iPhone, hoặc nhập file tại đây.";
 "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too." = "Mở Clash Mi, chọn loopback.yaml và bật VPN. Cũng có thể dùng LocalDevVPN.";
-"Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone.bat again." = "Bật Wi-Fi và kiểm tra rằng bạn đã chọn loopback.yaml. Nếu vẫn lỗi, khởi động lại iPhone và chạy lại 3-Pair-iPhone.bat.";
+"Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again." = "Bật Wi-Fi và kiểm tra rằng bạn đã chọn loopback.yaml. Nếu vẫn lỗi, khởi động lại iPhone và chạy lại 3-Pair-iPhone.";
 "Open Settings > Privacy & Security > Developer Mode, turn it on and restart." = "Mở Cài đặt > Quyền riêng tư & Bảo mật > Chế độ nhà phát triển, bật lên và khởi động lại.";
 "Check the internet connection and try again. If it still fails, turn Developer Mode off, restart, and turn it on again." = "Kiểm tra mạng rồi thử lại. Nếu vẫn lỗi, tắt Chế độ nhà phát triển, khởi động lại rồi bật lại.";
-"This is not a valid pairing file. Make one with 3-Pair-iPhone on the PC." = "File ghép đôi không hợp lệ. Hãy tạo bằng 3-Pair-iPhone trên máy tính.";
+"This is not a valid pairing file. Make one with 3-Pair-iPhone on the computer." = "File ghép đôi không hợp lệ. Hãy tạo bằng 3-Pair-iPhone trên máy tính.";
 "The download failed. Check the internet connection and try again." = "Tải xuống thất bại. Kiểm tra mạng rồi thử lại.";
 "There is no pairing file yet." = "Chưa có file ghép đôi.";
 "The VPN is off." = "VPN đang tắt.";

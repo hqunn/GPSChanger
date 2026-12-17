@@ -4,7 +4,7 @@ $Tools = Join-Path $Root "tools"
 $DeviceTool = Join-Path $Tools "idevice-tools.exe"
 $ListTool = Join-Path $Tools "idevice_id.exe"
 $SignTool = Join-Path $Tools "plumesign.exe"
-$Ipa = Join-Path $Root "GPSChanger.ipa"
+$Ipa = Join-Path (Split-Path -Parent $Root) "GPSChanger.ipa"
 
 function Write-Ok($Text) { Write-Host "[OK]   $Text" -ForegroundColor Green }
 
@@ -29,6 +29,7 @@ function Assert-Files([string[]]$Paths) {
         if (-not (Test-Path -LiteralPath $Path)) {
             Stop-WithFix "Missing file: $Path" @(
                 "Right-click the zip, choose Extract All, and run the files from the extracted folder.",
+                "Keep the Windows folder inside the GPSChanger folder.",
                 "If it is still missing, look in Windows Security > Protection history.")
         }
         Unblock-File -LiteralPath $Path

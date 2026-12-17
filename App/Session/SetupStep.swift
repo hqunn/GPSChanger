@@ -20,11 +20,11 @@ enum SetupStep: Int, CaseIterable, Identifiable {
     var fix: String {
         switch self {
         case .pairing:
-            return String(localized: "Connect the iPhone to the PC and run 3-Pair-iPhone.bat, or import the file here.")
+            return String(localized: "Connect the iPhone to the computer and run 3-Pair-iPhone, or import the file here.")
         case .vpn:
             return String(localized: "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too.")
         case .connection:
-            return String(localized: "Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone.bat again.")
+            return String(localized: "Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again.")
         case .developerMode:
             return String(localized: "Open Settings > Privacy & Security > Developer Mode, turn it on and restart.")
         case .image:

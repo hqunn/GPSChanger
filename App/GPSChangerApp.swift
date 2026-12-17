@@ -21,7 +21,7 @@ struct GPSChangerApp: App {
                 .environmentObject(places)
         }
         .onChange(of: scenePhase) { _, phase in
-            // The PC may have copied a new pairing file while the app was in the background.
+            // The computer may have copied a new pairing file while the app was in the background.
             if phase == .active { session.refreshPairing() }
         }
     }

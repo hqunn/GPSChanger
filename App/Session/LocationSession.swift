@@ -26,10 +26,10 @@ final class LocationSession: ObservableObject {
 
     // MARK: Pairing file
 
-    /// Picks up a pairing file that the PC copied into the app.
+    /// Picks up a pairing file that the computer copied into the app.
     func refreshPairing() {
         do {
-            if try PairingStore.takeFromInbox() { write("Pairing file received from the PC") }
+            if try PairingStore.takeFromInbox() { write("Pairing file received from the computer") }
         } catch {
             report(error)
         }

@@ -9,4 +9,4 @@ App/Info.plist
 # Never commit a pairing file: it holds a private key to an iPhone
 *pairing*.plist
 *.mobiledevicepairing
-Kit/tools/
+Kit/*/tools/

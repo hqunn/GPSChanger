@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPSChanger</title>
 <style>
-  body { font: 16px/1.6 "Segoe UI", sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #1d1d1f; }
+  body { font: 16px/1.6 "Segoe UI", -apple-system, sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #1d1d1f; }
   h2 { margin-top: 40px; border-top: 1px solid #ddd; padding-top: 24px; }
   li { margin: 6px 0; }
   code { background: #f0f0f3; padding: 2px 6px; border-radius: 4px; }
@@ -16,16 +16,25 @@
 <p><a href="#vi">Tiếng Việt</a> · <a href="#en">English</a></p>
 
 <h2 id="vi">Cài đặt (một lần)</h2>
-<p>Cần: iPhone iOS 26.4 trở lên, cáp USB, Wi-Fi và Apple ID của chính bạn.</p>
+<p>Cần: iPhone iOS 26.4 trở lên, cáp USB, Wi-Fi và Apple ID của chính bạn. Máy tính: Windows 10/11 hoặc Mac (macOS 11 trở lên).</p>
 <ol>
-  <li>Nhấp chuột phải vào file zip, chọn <b>Extract All</b>.</li>
+  <li>Giải nén file zip. Windows: nhấp chuột phải, chọn <b>Extract All</b>. Mac: nhấp đúp vào file zip.</li>
   <li>Cắm iPhone vào máy tính, mở khóa và chạm <b>Tin cậy</b>.</li>
-  <li>Chạy <code>1-Check-PC-and-iPhone.bat</code>. Nếu có dòng [STOP], làm theo hướng dẫn rồi chạy lại.</li>
-  <li>Chạy <code>2-Install-App.bat</code> và đăng nhập Apple ID của bạn.</li>
+  <li>Mở thư mục <code>Windows</code> hoặc <code>Mac</code>. Giữ nguyên thư mục này, không kéo ra chỗ khác.</li>
+  <li>Chạy file <b>1-Check</b>. Nếu có dòng [STOP], làm theo hướng dẫn rồi chạy lại. Trên Mac, xem <a href="#mac-vi">lần đầu trên Mac</a>.</li>
+  <li>Chạy file <b>2-Install-App</b> và đăng nhập Apple ID của bạn.</li>
   <li>Trên iPhone: <b>Cài đặt &gt; Cài đặt chung &gt; VPN &amp; Quản lý thiết bị</b>, chọn Apple ID của bạn và chạm <b>Tin cậy</b>.</li>
-  <li>Chạy <code>3-Pair-iPhone.bat</code>.</li>
+  <li>Chạy file <b>3-Pair-iPhone</b>.</li>
   <li>Trên iPhone, mở GPSChanger. Trong màn hình <b>Cài đặt</b>, chạm <b>Tải Clash Mi</b>. Quay lại, chạm <b>Thêm cấu hình VPN</b>, rồi chọn <b>loopback.yaml</b> và bật VPN trong Clash Mi.</li>
   <li>Trong GPSChanger, chạm <b>Kiểm tra ngay</b> và đợi đủ 5 dấu xanh. Nếu có lỗi, làm theo hướng dẫn trên màn hình.</li>
+</ol>
+<h3 id="mac-vi">Lần đầu trên Mac</h3>
+<p>macOS sẽ chặn file đầu tiên vì file này không đến từ App Store. Chỉ cần cho phép một lần:</p>
+<ol>
+  <li>Nhấp đúp <code>1-Check-Mac-and-iPhone.command</code>. Khi có cảnh báo, chọn <b>Xong</b> (không chọn Chuyển vào Thùng rác).</li>
+  <li>Mở <b>Cài đặt hệ thống &gt; Quyền riêng tư &amp; Bảo mật</b>, cuộn xuống và chọn <b>Vẫn mở</b>.</li>
+  <li>Chọn <b>Vẫn mở</b> lần nữa và nhập mật khẩu của máy Mac.</li>
+  <li>Nếu Mac hỏi quyền truy cập thư mục hoặc phụ kiện, chọn <b>Cho phép</b>.</li>
 </ol>
 <h3>Mỗi lần dùng (không cần máy tính)</h3>
 <ol>
@@ -35,21 +44,30 @@
   <li>Không vuốt tắt ứng dụng khi đang dùng. Chạm <b>Dùng GPS thật</b> để về vị trí thật.</li>
 </ol>
 <h3>Mỗi tuần một lần</h3>
-<p>Cắm iPhone, mở khóa và chạy <code>Refresh.bat</code>. Đừng xóa ứng dụng trước.</p>
+<p>Cắm iPhone, mở khóa và chạy file <b>Refresh</b> trong thư mục <code>Windows</code> hoặc <code>Mac</code>. Đừng xóa ứng dụng trước.</p>
 
 <h2 id="en">Setup (once)</h2>
-<p>You need: an iPhone on iOS 26.4 or later, a USB cable, Wi-Fi and your own Apple ID.</p>
+<p>You need: an iPhone on iOS 26.4 or later, a USB cable, Wi-Fi and your own Apple ID. Computer: Windows 10/11 or a Mac (macOS 11 or later).</p>
 <ol>
-  <li>Right-click the zip and choose <b>Extract All</b>.</li>
+  <li>Unzip the file. Windows: right-click it and choose <b>Extract All</b>. Mac: double-click it.</li>
   <li>Connect the iPhone, unlock it and tap <b>Trust</b>.</li>
-  <li>Run <code>1-Check-PC-and-iPhone.bat</code>. If you see [STOP], follow the fix and run it again.</li>
-  <li>Run <code>2-Install-App.bat</code> and sign in with your own Apple ID.</li>
+  <li>Open the <code>Windows</code> or <code>Mac</code> folder. Leave the folder where it is.</li>
+  <li>Run <b>1-Check</b>. If you see [STOP], follow the fix and run it again. On a Mac, see <a href="#mac-en">first time on a Mac</a>.</li>
+  <li>Run <b>2-Install-App</b> and sign in with your own Apple ID.</li>
   <li>On the iPhone: <b>Settings &gt; General &gt; VPN &amp; Device Management</b>, tap your Apple ID, tap <b>Trust</b>.</li>
-  <li>Run <code>3-Pair-iPhone.bat</code>.</li>
+  <li>Run <b>3-Pair-iPhone</b>.</li>
   <li>On the iPhone, open GPSChanger. On the <b>Setup</b> screen, tap <b>Get Clash Mi</b>. Go back, tap <b>Add the VPN profile</b>, then select <b>loopback.yaml</b> and turn on the VPN in Clash Mi.</li>
   <li>In GPSChanger, tap <b>Check now</b> and wait for 5 green ticks. If one fails, follow the fix on the screen.</li>
 </ol>
-<h3>Each time you use it (no PC)</h3>
+<h3 id="mac-en">First time on a Mac</h3>
+<p>macOS blocks the first file because it doesn't come from the App Store. You allow it once:</p>
+<ol>
+  <li>Double-click <code>1-Check-Mac-and-iPhone.command</code>. At the warning, click <b>Done</b> (not Move to Trash).</li>
+  <li>Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li>
+  <li>Click <b>Open Anyway</b> again and enter the Mac's password.</li>
+  <li>If the Mac asks for access to a folder or an accessory, click <b>Allow</b>.</li>
+</ol>
+<h3>Each time you use it (no computer)</h3>
 <ol>
   <li>Turn on Wi-Fi and the VPN in Clash Mi.</li>
   <li>Open GPSChanger and tap the map, search, or paste coordinates.</li>
@@ -57,6 +75,6 @@
   <li>Don't swipe the app away while using it. Tap <b>Use real GPS</b> to go back.</li>
 </ol>
 <h3>Once a week</h3>
-<p>Connect and unlock the iPhone, then run <code>Refresh.bat</code>. Don't delete the app first.</p>
+<p>Connect and unlock the iPhone, then run <b>Refresh</b> in the <code>Windows</code> or <code>Mac</code> folder. Don't delete the app first.</p>
 </body>
 </html>
