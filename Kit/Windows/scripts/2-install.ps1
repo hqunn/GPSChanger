@@ -10,12 +10,15 @@ $env:RUST_LOG = "info"
 function Invoke-SignIn {
     Write-Host "`nSign in with your own Apple ID. It goes to Apple, not to the person who made this app." -ForegroundColor Cyan
     Write-Host "The password is visible while you type it, so make sure nobody is watching.`n"
-    & $SignTool account login
+    # Without an email on the command line, plumesign only prints its help.
+    $Email = (Read-Host "Apple ID email").Trim()
+    if ($Email -notmatch "^[^\s@]+@[^\s@]+$") { Stop-WithFix "That is not an email address." @("Run this file again and type your full Apple ID email.") }
+    & $SignTool account login --username $Email
 }
 
 function Invoke-Install {
     Write-Host "`nSigning and installing. Keep the iPhone unlocked...`n"
-    & $SignTool sign --package $Ipa --apple-id --register-and-install --udid $Udid
+    & $SignTool sign --package $Ipa --apple-id --register-and-install --udid (Get-ConnectionNumber $Udid)
 }
 
 if ($Refresh) { Write-Host "Weekly refresh: renewing GPSChanger for 7 more days`n" }

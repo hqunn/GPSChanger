@@ -70,6 +70,13 @@ function Get-IPhone {
     return $Ids[0]
 }
 
+# plumesign's --udid option really wants the connection number, which changes each time the cable is plugged in.
+function Get-ConnectionNumber($Udid) {
+    $Devices = Get-ToolOutput $ListTool @()
+    if ($Devices -match "connection_type: Usb,\s*udid: `"$([regex]::Escape($Udid))`",\s*device_id: (\d+)") { return $Matches[1] }
+    Stop-WithFix "The iPhone was disconnected." @("Connect it again, unlock it, and run this file again.")
+}
+
 # Signing with a free Apple ID can change the app's ID, so look up the installed one.
 function Get-InstalledAppId($Udid) {
     $Apps = Get-ToolOutput $DeviceTool @("--udid", $Udid, "instproxy", "lookup")

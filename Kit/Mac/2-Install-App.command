@@ -9,12 +9,20 @@ export RUST_LOG=info
 sign_in() {
     printf '\nSign in with your own Apple ID. It goes to Apple, not to the person who made this app.\n'
     printf 'The password is visible while you type it, so make sure nobody is watching.\n\n'
-    "$SignTool" account login
+    # Without an email on the command line, plumesign only prints its help.
+    local email
+    read -r -p "Apple ID email: " email
+    [[ "$email" =~ ^[^[:space:]@]+@[^[:space:]@]+$ ]] ||
+        stop "That is not an email address." "Run this file again and type your full Apple ID email."
+    "$SignTool" account login --username "$email"
 }
 
 install_app() {
     printf '\nSigning and installing. Keep the iPhone unlocked...\n\n'
-    "$SignTool" sign --package "$Ipa" --apple-id --register-and-install --udid "$Udid"
+    local number
+    number=$(connection_number)
+    [ -n "$number" ] || stop "The iPhone was disconnected." "Connect it again, unlock it, and run this file again."
+    "$SignTool" sign --package "$Ipa" --apple-id --register-and-install --udid "$number"
 }
 
 if [ "$1" = "--refresh" ]; then printf 'Weekly refresh: renewing GPSChanger for 7 more days\n\n'

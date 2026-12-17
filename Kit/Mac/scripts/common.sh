@@ -43,6 +43,14 @@ find_iphone() {
     ok "iPhone connected"
 }
 
+# plumesign's --udid option really wants the connection number, which changes each time the cable is plugged in.
+connection_number() {
+    "$ListTool" 2>&1 | awk -v udid="\"$Udid\"" '
+        /connection_type:/ { usb = ($0 ~ /connection_type: Usb/) }
+        /udid:/ { same = index($0, udid) }
+        usb && same && /device_id:/ { gsub(/[^0-9]/, ""); print; exit }'
+}
+
 # Signing with a free Apple ID can change the app's ID, so look up the installed one.
 installed_app_id() {
     "$DeviceTool" --udid "$Udid" instproxy lookup 2>&1 |

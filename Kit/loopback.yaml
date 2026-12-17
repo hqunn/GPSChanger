@@ -5,5 +5,10 @@ tun:
   enable: true
   loopback-address:
     - 10.7.0.1
+# Clash Mi refuses a profile without a proxies section. This one is a plain direct connection.
+proxies:
+  - name: No proxy
+    type: direct
+    udp: true
 rules:
   - MATCH,DIRECT
