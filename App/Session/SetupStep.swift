@@ -24,7 +24,7 @@ enum SetupStep: Int, CaseIterable, Identifiable {
         case .vpn:
             return String(localized: "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too.")
         case .connection:
-            return String(localized: "Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again.")
+            return String(localized: "Turn on Wi-Fi. Without Wi-Fi: keep the VPN on, turn on Airplane Mode and try again. If it still fails, check that loopback.yaml is selected, restart the iPhone and run 3-Pair-iPhone again.")
         case .developerMode:
             return String(localized: "Open Settings > Privacy & Security > Developer Mode, turn it on and restart.")
         case .image:

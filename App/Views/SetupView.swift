@@ -27,6 +27,9 @@ struct SetupView: View {
                         }
                     }
                 }
+                if session.needsInternet {
+                    Section { Text("Turn off Airplane Mode now. The app continues by itself.").font(.headline) }
+                }
                 if let step = failedStep, !isChecking { fix(step) }
                 Section {
                     Button(action: runChecks) {

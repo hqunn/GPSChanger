@@ -27,8 +27,7 @@ enum DeveloperImage {
         for file in files {
             let target = folder.appendingPathComponent(file.name)
             if matches(target, file.sha256) { continue }
-            let url = URL(string: "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages/Xcode_iOS_DDI_Cryptex/\(file.name)")!
-            let (temporary, _) = try await URLSession.shared.download(from: url)
+            let (temporary, _) = try await URLSession.shared.download(from: address(of: file.name))
             guard matches(temporary, file.sha256) else {
                 throw AppError(String(localized: "The download failed. Check the internet connection and try again."))
             }
@@ -36,6 +35,17 @@ enum DeveloperImage {
             try FileManager.default.moveItem(at: temporary, to: target)
         }
         return folder
+    }
+
+    private static func address(of file: String) -> URL {
+        URL(string: "https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/\(commit)/PersonalizedImages/Xcode_iOS_DDI_Cryptex/\(file)")!
+    }
+
+    /// True if the download server answers right now.
+    static func isServerReachable() async -> Bool {
+        var request = URLRequest(url: address(of: files[0].name), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 5)
+        request.httpMethod = "HEAD"
+        return (try? await URLSession.shared.data(for: request)) != nil
     }
 
     private static func matches(_ url: URL, _ sha256: String) -> Bool {

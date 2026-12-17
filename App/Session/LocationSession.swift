@@ -12,6 +12,8 @@ final class LocationSession: ObservableObject {
     @Published private(set) var current: Place?
     @Published private(set) var checks: [SetupStep: CheckState] = [:]
     @Published private(set) var lastError: String?
+    /// True while the open connection waits for Airplane Mode to be turned off.
+    @Published private(set) var needsInternet = false
     @Published private(set) var log: [String] = []
 
     let keepAlive = KeepAlive()
@@ -196,7 +198,7 @@ final class LocationSession: ObservableObject {
                 guard isOn else { throw AppError(String(localized: "Developer Mode is off.")) }
             }
             try await check(.image) {
-                try await self.installImageIfNeeded(link)
+                try await self.installImageIfNeeded(link, id)
                 try await link.openLocationService()
             }
             // "Use real GPS" may have been tapped while this was connecting.
@@ -243,17 +245,34 @@ final class LocationSession: ObservableObject {
         }
     }
 
-    private func installImageIfNeeded(_ link: DeviceLink) async throws {
+    private func installImageIfNeeded(_ link: DeviceLink, _ id: Int) async throws {
         guard DeveloperImage.isSupported else {
             // Older iOS uses another image format that this app does not install.
             write("iOS is older than 26.4: the developer image is not installed automatically")
             return
         }
         if try await link.isImageInstalled() { return }
+        try await waitForInternet(id)
         write("Downloading the developer image (18 MB)")
         let folder = try await DeveloperImage.prepare()
         try await link.installImage(from: folder)
         write("Developer image installed")
+    }
+
+    /// Without Wi-Fi, iOS only accepts a new connection in Airplane Mode, but the image needs the internet.
+    /// The open connection stays alive, so wait up to 3 minutes for Airplane Mode to be turned off.
+    private func waitForInternet(_ id: Int) async throws {
+        defer { needsInternet = false }
+        let end = Date.now.addingTimeInterval(180)
+        while await !DeveloperImage.isServerReachable() {
+            guard id == generation else { throw CancellationError() }
+            guard Date.now < end else {
+                throw AppError(String(localized: "The download failed. Check the internet connection and try again."))
+            }
+            if !needsInternet { write("Connected, but there is no internet. Waiting for Airplane Mode to be turned off") }
+            needsInternet = true
+            try await Task.sleep(for: .seconds(2))
+        }
     }
 
     // MARK: Log

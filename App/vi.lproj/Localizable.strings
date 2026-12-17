@@ -5,7 +5,7 @@
 "Developer image" = "Gói nhà phát triển";
 "Connect the iPhone to the computer and run 3-Pair-iPhone, or import the file here." = "Cắm iPhone vào máy tính và chạy 3-Pair-iPhone, hoặc nhập file tại đây.";
 "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too." = "Mở Clash Mi, chọn loopback.yaml và bật VPN. Cũng có thể dùng LocalDevVPN.";
-"Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again." = "Bật Wi-Fi và kiểm tra rằng bạn đã chọn loopback.yaml. Nếu vẫn lỗi, khởi động lại iPhone và chạy lại 3-Pair-iPhone.";
+"Turn on Wi-Fi. Without Wi-Fi: keep the VPN on, turn on Airplane Mode and try again. If it still fails, check that loopback.yaml is selected, restart the iPhone and run 3-Pair-iPhone again." = "Bật Wi-Fi. Nếu không có Wi-Fi: giữ VPN bật, bật Chế độ máy bay rồi thử lại. Nếu vẫn lỗi, kiểm tra rằng bạn đã chọn loopback.yaml, khởi động lại iPhone và chạy lại 3-Pair-iPhone.";
 "Open Settings > Privacy & Security > Developer Mode, turn it on and restart." = "Mở Cài đặt > Quyền riêng tư & Bảo mật > Chế độ nhà phát triển, bật lên và khởi động lại.";
 "Check the internet connection and try again. If it still fails, turn Developer Mode off, restart, and turn it on again." = "Kiểm tra mạng rồi thử lại. Nếu vẫn lỗi, tắt Chế độ nhà phát triển, khởi động lại rồi bật lại.";
 "This is not a valid pairing file. Make one with 3-Pair-iPhone on the computer." = "File ghép đôi không hợp lệ. Hãy tạo bằng 3-Pair-iPhone trên máy tính.";
@@ -38,7 +38,8 @@
 "Real GPS is on" = "Đang dùng GPS thật";
 "Connecting..." = "Đang kết nối...";
 "Simulated location is on" = "Đang dùng vị trí giả lập";
-"Connection lost. Turn on Wi-Fi and the VPN." = "Mất kết nối. Hãy bật Wi-Fi và VPN.";
+"Connection lost. Turn on the VPN, then Wi-Fi or Airplane Mode." = "Mất kết nối. Hãy bật VPN, sau đó bật Wi-Fi hoặc Chế độ máy bay.";
+"Turn off Airplane Mode now. The app continues by itself." = "Hãy tắt Chế độ máy bay ngay bây giờ. Ứng dụng sẽ tự chạy tiếp.";
 "Continue" = "Tiếp tục";
 "Pause" = "Tạm dừng";
 "Stop here" = "Dừng tại đây";

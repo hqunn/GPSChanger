@@ -181,11 +181,12 @@ struct HomeView: View {
 
     private var status: LocalizedStringKey {
         if mover.isFindingRoute { return "Finding a route..." }
+        if session.needsInternet { return "Turn off Airplane Mode now. The app continues by itself." }
         switch session.state {
         case .realGPS: return "Real GPS is on"
         case .connecting: return "Connecting..."
         case .simulating: return "Simulated location is on"
-        case .reconnecting: return "Connection lost. Turn on Wi-Fi and the VPN."
+        case .reconnecting: return "Connection lost. Turn on the VPN, then Wi-Fi or Airplane Mode."
         }
     }
 

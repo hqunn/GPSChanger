@@ -5,7 +5,7 @@
 "Developer image" = "Developer image";
 "Connect the iPhone to the computer and run 3-Pair-iPhone, or import the file here." = "Connect the iPhone to the computer and run 3-Pair-iPhone, or import the file here.";
 "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too." = "Open Clash Mi, select loopback.yaml and turn the VPN on. LocalDevVPN works too.";
-"Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again." = "Turn on Wi-Fi and check that loopback.yaml is the selected profile. If it still fails, restart the iPhone and run 3-Pair-iPhone again.";
+"Turn on Wi-Fi. Without Wi-Fi: keep the VPN on, turn on Airplane Mode and try again. If it still fails, check that loopback.yaml is selected, restart the iPhone and run 3-Pair-iPhone again." = "Turn on Wi-Fi. Without Wi-Fi: keep the VPN on, turn on Airplane Mode and try again. If it still fails, check that loopback.yaml is selected, restart the iPhone and run 3-Pair-iPhone again.";
 "Open Settings > Privacy & Security > Developer Mode, turn it on and restart." = "Open Settings > Privacy & Security > Developer Mode, turn it on and restart.";
 "Check the internet connection and try again. If it still fails, turn Developer Mode off, restart, and turn it on again." = "Check the internet connection and try again. If it still fails, turn Developer Mode off, restart, and turn it on again.";
 "This is not a valid pairing file. Make one with 3-Pair-iPhone on the computer." = "This is not a valid pairing file. Make one with 3-Pair-iPhone on the computer.";
@@ -38,7 +38,8 @@
 "Real GPS is on" = "Real GPS is on";
 "Connecting..." = "Connecting...";
 "Simulated location is on" = "Simulated location is on";
-"Connection lost. Turn on Wi-Fi and the VPN." = "Connection lost. Turn on Wi-Fi and the VPN.";
+"Connection lost. Turn on the VPN, then Wi-Fi or Airplane Mode." = "Connection lost. Turn on the VPN, then Wi-Fi or Airplane Mode.";
+"Turn off Airplane Mode now. The app continues by itself." = "Turn off Airplane Mode now. The app continues by itself.";
 "Continue" = "Continue";
 "Pause" = "Pause";
 "Stop here" = "Stop here";
