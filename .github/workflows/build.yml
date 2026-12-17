@@ -1,0 +1,80 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to update the "latest" release
+
+env:
+  IDEVICE: v0.1.68
+  PLUMESIGN: v2.7.3
+  XCODEGEN: 2.46.0
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Every download is pinned to one version and checked by hash.
+      - name: Download tools
+        run: |
+          get() { curl -fsSL --retry 5 -o "$2" "$1"; echo "$3  $2" | shasum -a 256 -c -; }
+          mkdir -p Frameworks build/dl kit-out/GPSChanger/tools
+          cd build/dl
+          get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-xcframework-$IDEVICE.zip" lib.zip c9eccdd1942de756d746a2569d93302774ab0eff1cff314ec8118f768b3d8dc7
+          get "https://github.com/jkcoxson/idevice/releases/download/$IDEVICE/idevice-tools-windows-$IDEVICE.zip" tools.zip 1c15e627652db1bc7c68f3d32675be07238b75282b510cd5828e9f4bec692a2f
+          get "https://github.com/claration/Impactor/releases/download/$PLUMESIGN/plumesign-windows-x86_64.exe" plumesign.exe 94664749fbbceb9a16bf89583f473dafb9b35c8d058a9d8665dc963b3453c6fc
+          get "https://github.com/yonaskolb/XcodeGen/releases/download/$XCODEGEN/xcodegen.zip" xcodegen.zip 4d9e34b62172d645eed6457cac13fc222569974098ef4ee9c3368bedf0196806
+          unzip -q lib.zip -d lib && unzip -q tools.zip -d tools && unzip -q xcodegen.zip
+          mv lib/swift/IDevice.xcframework ../../Frameworks/
+          cp plumesign.exe tools/idevice-tools.exe tools/idevice_id.exe ../../kit-out/GPSChanger/tools/
+
+      - name: Test routes, coordinates and pace
+        run: swiftc App/Core/*.swift Tests/main.swift -o build/core-tests && build/core-tests
+
+      - name: Build unsigned app
+        run: |
+          set -o pipefail
+          build/dl/xcodegen/bin/xcodegen generate
+          xcodebuild -project GPSChanger.xcodeproj -scheme GPSChanger -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build/xcode \
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            LOOPBACK_PROFILE_URL="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/Kit/loopback.yaml" \
+            build | tee build/xcodebuild.log | grep -E "error:|warning: .*App/|\*\* BUILD" || true
+          grep -q "BUILD SUCCEEDED" build/xcodebuild.log
+
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/xcode/Build/Products/Release-iphoneos/GPSChanger.app Payload/
+          zip -qry GPSChanger.ipa Payload
+          cp -R Kit/. kit-out/GPSChanger/
+          cp GPSChanger.ipa THIRD_PARTY_NOTICES.md kit-out/GPSChanger/
+          (cd kit-out && zip -qr ../GPSChanger-Kit.zip GPSChanger)
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: GPSChanger
+          path: |
+            GPSChanger.ipa
+            GPSChanger-Kit.zip
+
+      # Artifacts need a GitHub login. A release gives the tester one plain download link.
+      - name: Publish download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest build" --notes "Download GPSChanger-Kit.zip."
+          gh release upload latest GPSChanger-Kit.zip GPSChanger.ipa --clobber
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: failure()
+        with:
+          name: build-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore

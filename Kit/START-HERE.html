@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPSChanger</title>
+<style>
+  body { font: 16px/1.6 "Segoe UI", sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; color: #1d1d1f; }
+  h2 { margin-top: 40px; border-top: 1px solid #ddd; padding-top: 24px; }
+  li { margin: 6px 0; }
+  code { background: #f0f0f3; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>GPSChanger</h1>
+<p><a href="#vi">Tiếng Việt</a> · <a href="#en">English</a></p>
+
+<h2 id="vi">Cài đặt (một lần)</h2>
+<p>Cần: iPhone iOS 26.4 trở lên, cáp USB, Wi-Fi và Apple ID của chính bạn.</p>
+<ol>
+  <li>Nhấp chuột phải vào file zip, chọn <b>Extract All</b>.</li>
+  <li>Cắm iPhone vào máy tính, mở khóa và chạm <b>Tin cậy</b>.</li>
+  <li>Chạy <code>1-Check-PC-and-iPhone.bat</code>. Nếu có dòng [STOP], làm theo hướng dẫn rồi chạy lại.</li>
+  <li>Chạy <code>2-Install-App.bat</code> và đăng nhập Apple ID của bạn.</li>
+  <li>Trên iPhone: <b>Cài đặt &gt; Cài đặt chung &gt; VPN &amp; Quản lý thiết bị</b>, chọn Apple ID của bạn và chạm <b>Tin cậy</b>.</li>
+  <li>Chạy <code>3-Pair-iPhone.bat</code>.</li>
+  <li>Trên iPhone, mở GPSChanger. Trong màn hình <b>Cài đặt</b>, chạm <b>Tải Clash Mi</b>. Quay lại, chạm <b>Thêm cấu hình VPN</b>, rồi chọn <b>loopback.yaml</b> và bật VPN trong Clash Mi.</li>
+  <li>Trong GPSChanger, chạm <b>Kiểm tra ngay</b> và đợi đủ 5 dấu xanh. Nếu có lỗi, làm theo hướng dẫn trên màn hình.</li>
+</ol>
+<h3>Mỗi lần dùng (không cần máy tính)</h3>
+<ol>
+  <li>Bật Wi-Fi và VPN trong Clash Mi.</li>
+  <li>Mở GPSChanger, chạm bản đồ, tìm kiếm hoặc dán tọa độ.</li>
+  <li>Chọn <b>Dịch chuyển</b> để đến ngay, <b>Di chuyển đến</b> để đi theo đường phố, hoặc dùng cần điều khiển.</li>
+  <li>Không vuốt tắt ứng dụng khi đang dùng. Chạm <b>Dùng GPS thật</b> để về vị trí thật.</li>
+</ol>
+<h3>Mỗi tuần một lần</h3>
+<p>Cắm iPhone, mở khóa và chạy <code>Refresh.bat</code>. Đừng xóa ứng dụng trước.</p>
+
+<h2 id="en">Setup (once)</h2>
+<p>You need: an iPhone on iOS 26.4 or later, a USB cable, Wi-Fi and your own Apple ID.</p>
+<ol>
+  <li>Right-click the zip and choose <b>Extract All</b>.</li>
+  <li>Connect the iPhone, unlock it and tap <b>Trust</b>.</li>
+  <li>Run <code>1-Check-PC-and-iPhone.bat</code>. If you see [STOP], follow the fix and run it again.</li>
+  <li>Run <code>2-Install-App.bat</code> and sign in with your own Apple ID.</li>
+  <li>On the iPhone: <b>Settings &gt; General &gt; VPN &amp; Device Management</b>, tap your Apple ID, tap <b>Trust</b>.</li>
+  <li>Run <code>3-Pair-iPhone.bat</code>.</li>
+  <li>On the iPhone, open GPSChanger. On the <b>Setup</b> screen, tap <b>Get Clash Mi</b>. Go back, tap <b>Add the VPN profile</b>, then select <b>loopback.yaml</b> and turn on the VPN in Clash Mi.</li>
+  <li>In GPSChanger, tap <b>Check now</b> and wait for 5 green ticks. If one fails, follow the fix on the screen.</li>
+</ol>
+<h3>Each time you use it (no PC)</h3>
+<ol>
+  <li>Turn on Wi-Fi and the VPN in Clash Mi.</li>
+  <li>Open GPSChanger and tap the map, search, or paste coordinates.</li>
+  <li>Choose <b>Teleport</b> to jump there, <b>Move there</b> to follow the streets, or use the joystick.</li>
+  <li>Don't swipe the app away while using it. Tap <b>Use real GPS</b> to go back.</li>
+</ol>
+<h3>Once a week</h3>
+<p>Connect and unlock the iPhone, then run <code>Refresh.bat</code>. Don't delete the app first.</p>
+</body>
+</html>

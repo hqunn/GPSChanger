@@ -1,0 +1,2 @@
+"NSLocalNetworkUsageDescription" = "Needed to reach this iPhone's own developer service.";
+"NSLocationWhenInUseUsageDescription" = "Shows you on the map and keeps the simulated location running in the background.";

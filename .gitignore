@@ -1,0 +1,12 @@
+# Built or downloaded by GitHub Actions
+Frameworks/
+build/
+kit-out/
+*.xcodeproj
+App/Info.plist
+*.ipa
+*.zip
+# Never commit a pairing file: it holds a private key to an iPhone
+*pairing*.plist
+*.mobiledevicepairing
+Kit/tools/
