@@ -80,8 +80,10 @@ jobs:
           grep -q "No iPhone found" ../step1.txt
           if xattr -r . | grep com.apple.quarantine; then exit 1; fi
           tools/idevice_id || echo "::warning::idevice_id could not reach the Mac's USB service"
-          lipo tools/idevice_id -verify_arch arm64 x86_64
-          lipo tools/idevice-tools -verify_arch arm64 x86_64
+          for tool in tools/*; do
+            archs=$(lipo -archs "$tool"); echo "$tool: $archs"
+            [[ "$archs" == *arm64* && "$archs" == *x86_64* ]]
+          done
           tools/idevice-tools --help > /dev/null
           tools/plumesign --help > /dev/null
 
