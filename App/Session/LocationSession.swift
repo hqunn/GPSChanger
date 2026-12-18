@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 /// Connects to the iPhone's location service, sends the simulated place and keeps it alive.
 @MainActor
@@ -14,13 +15,20 @@ final class LocationSession: ObservableObject {
     @Published private(set) var lastError: String?
     /// True while the open connection waits for Airplane Mode to be turned off.
     @Published private(set) var needsInternet = false
+    @Published private(set) var isRunning5GFlow = false
+    @Published private(set) var completed5GTarget: SavedPlace?
     @Published private(set) var log: [String] = []
+
+    static let shortcutOnName = "GPS5G_On"
+    static let shortcutOffName = "GPS5G_Off"
 
     let keepAlive = KeepAlive()
     private var link: DeviceLink?
     private var lastSent = Date.distantPast
     /// Goes up with every user action. Older work that is still running sees that and stops.
     private var generation = 0
+    private var pending5GTarget: SavedPlace?
+    private var didTurnOff5GForInternet = false
 
     var isActive: Bool { state == .simulating || state == .reconnecting }
 
@@ -271,7 +279,91 @@ final class LocationSession: ObservableObject {
             }
             if !needsInternet { write("Connected, but there is no internet. Waiting for Airplane Mode to be turned off") }
             needsInternet = true
+            if isRunning5GFlow, !didTurnOff5GForInternet {
+                didTurnOff5GForInternet = true
+                openShortcut(Self.shortcutOffName, callbackHost: "5g-internet-back")
+            }
             try await Task.sleep(for: .seconds(2))
+        }
+    }
+
+    // MARK: 5G Shortcut Flow
+
+    /// Jumps to Apple Shortcuts (`GPS5G_On`) to enable Airplane Mode, returns to connect/teleport,
+    /// then jumps to `GPS5G_Off` to turn 5G back on and return to the app.
+    func start5GFlow(target: SavedPlace? = nil) {
+        guard !isRunning5GFlow, state != .connecting else { return }
+        pending5GTarget = target
+        completed5GTarget = nil
+        didTurnOff5GForInternet = false
+        isRunning5GFlow = true
+        lastError = nil
+        write("Starting 5G Shortcut flow")
+        openShortcut(Self.shortcutOnName, callbackHost: "5g-ready")
+    }
+
+    func handleIncomingURL(_ url: URL) {
+        guard url.scheme?.lowercased() == "gpschanger" else { return }
+        switch url.host?.lowercased() {
+        case "5g-ready":
+            Task { await continue5GFlowAfterAirplaneOn() }
+        case "5g-internet-back":
+            write("5G restored for developer image download")
+        case "5g-done":
+            isRunning5GFlow = false
+            write("5G Shortcut flow completed")
+        case "5g-cancel":
+            isRunning5GFlow = false
+            pending5GTarget = nil
+            write("5G Shortcut flow canceled")
+        case "5g-error":
+            isRunning5GFlow = false
+            pending5GTarget = nil
+            report(AppError("Shortcuts could not run. Create shortcuts named \(Self.shortcutOnName) and \(Self.shortcutOffName)."))
+        default:
+            break
+        }
+    }
+
+    private func continue5GFlowAfterAirplaneOn() async {
+        // Give iOS a brief moment to settle the Airplane Mode radio state before opening the tunnel.
+        try? await Task.sleep(for: .milliseconds(500))
+        let target = pending5GTarget
+        pending5GTarget = nil
+
+        if let target {
+            let ok = await teleport(to: target.place)
+            if ok { completed5GTarget = target }
+        } else {
+            _ = await runSetup()
+        }
+
+        if !didTurnOff5GForInternet {
+            openShortcut(Self.shortcutOffName, callbackHost: "5g-done")
+        } else {
+            isRunning5GFlow = false
+        }
+    }
+
+    private func openShortcut(_ name: String, callbackHost: String) {
+        var components = URLComponents(string: "shortcuts://x-callback-url/run-shortcut")!
+        components.queryItems = [
+            URLQueryItem(name: "name", value: name),
+            URLQueryItem(name: "x-success", value: "gpschanger://\(callbackHost)"),
+            URLQueryItem(name: "x-cancel", value: "gpschanger://5g-cancel"),
+            URLQueryItem(name: "x-error", value: "gpschanger://5g-error"),
+        ]
+        guard let url = components.url else {
+            isRunning5GFlow = false
+            return
+        }
+        UIApplication.shared.open(url) { [weak self] opened in
+            guard !opened else { return }
+            Task { @MainActor [weak self] in
+                self?.isRunning5GFlow = false
+                self?.pending5GTarget = nil
+                self?.report(AppError("Could not open Shortcuts for \(name)."))
+            }
         }
     }
 

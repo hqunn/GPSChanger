@@ -40,6 +40,12 @@ struct HomeView: View {
             .task {
                 if isSetupDone { session.keepAlive.requestPermission() } else { sheet = .setup }
             }
+            .onChange(of: session.completed5GTarget) { _, target in
+                guard let target else { return }
+                places.addRecent(target.name, target.place)
+                selected = nil
+                center(on: target.place)
+            }
     }
 
     // MARK: Map
@@ -114,7 +120,7 @@ struct HomeView: View {
                 .accessibilityLabel("Close")
             }
             SpeedPicker()
-            HStack(spacing: 12) {
+            HStack(spacing: 10) {
                 Button { moveThere(selected) } label: {
                     Label("Move there", systemImage: mover.speed.kind.icon).frame(maxWidth: .infinity, minHeight: 36)
                 }
@@ -123,6 +129,11 @@ struct HomeView: View {
                     Label("Teleport", systemImage: "bolt.fill").frame(maxWidth: .infinity, minHeight: 36)
                 }
                 .buttonStyle(.borderedProminent)
+                Button { teleportVia5G(selected) } label: {
+                    Label("5G", systemImage: "antenna.radiowaves.left.and.right").frame(minHeight: 36)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.orange)
             }
             .disabled(isWorking)
         }
@@ -147,6 +158,10 @@ struct HomeView: View {
                 } else {
                     message = String(localized: "Teleport somewhere first, then use the joystick.")
                 }
+            }
+            iconButton("antenna.radiowaves.left.and.right", "5G Reconnect") {
+                mover.stop()
+                session.start5GFlow(target: nil)
             }
             iconButton("gearshape", "Setup") { sheet = .setup }
         }
@@ -177,7 +192,7 @@ struct HomeView: View {
         }
     }
 
-    private var isWorking: Bool { session.state == .connecting || mover.isFindingRoute }
+    private var isWorking: Bool { session.state == .connecting || session.isRunning5GFlow || mover.isFindingRoute }
 
     private var status: LocalizedStringKey {
         if mover.isFindingRoute { return "Finding a route..." }
@@ -231,6 +246,11 @@ struct HomeView: View {
                 sheet = .setup
             }
         }
+    }
+
+    private func teleportVia5G(_ target: SavedPlace) {
+        mover.stop()
+        session.start5GFlow(target: target)
     }
 
     private func moveThere(_ target: SavedPlace) {
