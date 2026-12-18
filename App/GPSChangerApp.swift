@@ -19,6 +19,9 @@ struct GPSChangerApp: App {
                 .environmentObject(session)
                 .environmentObject(mover)
                 .environmentObject(places)
+                .onOpenURL { url in
+                    session.handleIncomingURL(url)
+                }
         }
         .onChange(of: scenePhase) { _, phase in
             // The computer may have copied a new pairing file while the app was in the background.
